@@ -1,0 +1,31 @@
+# Anato3D backend dependencies (pinned for reproducibility, TRD section 2).
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+pydantic==2.13.5
+SQLAlchemy==2.0.54
+python-multipart>=0.0.20
+pydicom==3.0.2
+numpy==2.5.2
+scipy==1.18.1
+scikit-image==0.26.0
+Pillow>=11.0
+httpx>=0.28
+pytest>=8.0
+
+# Optional AI inference (TRD section 2). The baseline pipeline and all tests
+# run without them; install when a TorchScript model is used:
+#   torch>=2.2
+#   monai>=1.4
+#
+# Foundation models (NVIDIA VISTA-3D, NV-Segment-CT, MONAI Physio) additionally
+# need huggingface_hub to fetch the weights (not committed, never bundled):
+#   pip install "torch>=2.2" "monai>=1.4" "huggingface_hub>=0.23"
+#   pip install "monai-physio[cuda12]"        # optional; physio workflows only
+#   python scripts/fetch_foundation_models.py --model all --accept-licenses
+#
+# Foundation models (NVIDIA VISTA-3D, NV-Segment-CT, MONAI Physio) additionally
+# need huggingface_hub to fetch weights (see scripts/fetch_foundation_models.py):
+#   torch>=2.2
+#   monai>=1.4
+#   huggingface_hub>=0.23
+#   monai-physio[cuda12]   # optional toolkit; segmentation delegates to NV-Segment-CT

@@ -1,0 +1,54 @@
+# Optional containerized topology: API + standalone worker + PostgreSQL.
+# GPU is not required for the baseline pipeline; model inference can run on CPU.
+#
+#   docker compose up --build
+#
+# Single link for everything: http://localhost:8000
+#   UI: /    API: /api/v1/...    Docs: /docs    Health: /healthz
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: anato3d
+      POSTGRES_PASSWORD: anato3d
+      POSTGRES_DB: anato3d
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anato3d"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000
+    environment: &backend_env
+      ANATO3D_DATABASE_URL: postgresql+psycopg2://anato3d:anato3d@db:5432/anato3d
+      ANATO3D_STORAGE_ROOT: /data/storage
+      # Worker runs in its own container in this topology.
+      ANATO3D_RUN_WORKER: "0"
+      # Enable the API-key guard when exposing beyond localhost:
+      # ANATO3D_API_KEY: change-me
+    volumes:
+      - artifacts:/data/storage
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    build: .
+    command: python -m backend.jobs.worker
+    environment: *backend_env
+    volumes:
+      - artifacts:/data/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  artifacts:

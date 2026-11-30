@@ -1,0 +1,95 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+
+# C extensions / build artifacts
+*.obj
+*.lib
+*.pdb
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# SQLite databases & runtime data
+*.db
+*.db-journal
+*.sqlite3
+data/
+!data/README.md
+!data/DATASETS.md
+storage/
+
+# Downloaded / extracted DICOM datasets & sample archives
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.nrrd
+*.nii
+*.nii.gz
+*.mha
+*.mhd
+abdomen_CT_kits_kidney/
+abdomen_CT_pancreas_ct/
+brain_MR_head_vestibular_schwannoma/
+brain_MR_upenn_gbm/
+breast_MG_cbis_ddsm/
+breast_MG_cmmd/
+breast_MR_ispy1/
+chest_CT_lidc_idri/
+heart_CT_pcir_torso/
+heart_MR_sunnybrook_sc_n_09/
+heart_NM_cardiac_varepop/
+prostate_MR_prostatex/
+samples/
+spleen_CT_chaos_case2/
+spleen_MR_chaos_case1/
+
+# Mesh exports & models
+*.stl
+*.obj
+models/*.pt
+models/*.onnx
+!models/README.md
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+.npm/
+.eslintcache
+
+# Logs & scratch
+*.log
+scratch/
+.system_generated/
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# IDEs & OS artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini

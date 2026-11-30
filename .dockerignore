@@ -1,0 +1,25 @@
+# Keep host-only artifacts and heavy dirs out of the Docker build context.
+.git
+.gitignore
+
+# Python runtime / test artifacts
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.venv
+venv
+tests
+
+# Node (the frontend stage does a clean npm install; never copy host modules)
+node_modules
+frontend/node_modules
+frontend/dist
+
+# Runtime data — mounted as volumes / created at boot, never baked into images
+data
+
+# Docs and tooling not needed inside the image
+_docs
+_tools
+docs
+README.md
